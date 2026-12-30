@@ -71,7 +71,7 @@ impl OpenDP100{
     }
 
     pub fn new(device_idx:usize) -> Option<Self>{
-        let api = HidApi::new().unwrap();
+        let api = HidApi::new().ok()?;
         let mut count = 0;
         let mut device_info = None;
 
@@ -84,11 +84,7 @@ impl OpenDP100{
             }
         }
 
-        if device_info.is_none(){
-            return None;
-        }
-
-        let device = device_info.unwrap().open_device(&api).unwrap();
+        let device = device_info?.open_device(&api).ok()?;
 
         Some(Self{
             hid_device : device
@@ -117,6 +113,11 @@ impl OpenDP100{
     }
     
     fn session(&self,request:&Frame) -> Result<Frame,OpenDP100Error>{
+        // drop reports left over from a timed out request or from another program
+        // polling the same device, or they would be taken for our response
+        let mut stale = [0u8;64];
+        while matches!(self.hid_device.read_timeout(&mut stale,0), Ok(size) if size > 0) {}
+
         // write request
         let mut output = [0u8;64];
         serialize_out_frame(request, &mut output );
