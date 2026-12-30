@@ -1,4 +1,4 @@
 target
 .vscode
-Cargo.lock
+result
 .DS_Store
