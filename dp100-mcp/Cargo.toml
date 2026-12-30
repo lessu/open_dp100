@@ -1,0 +1,13 @@
+[package]
+name = "dp100-mcp"
+version = "0.1.0"
+edition = "2024"
+description = "MCP server to control an Alientek DP100 power supply"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+open_dp100 = { path = ".." }
+rmcp = { version = "3.17", default-features = false, features = ["macros", "server", "transport-io"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt", "time"] }

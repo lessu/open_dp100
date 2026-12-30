@@ -77,6 +77,9 @@ pub fn deserialize_in_frame(buffer:&[u8;64],frame:&mut Frame)->Result<(), FrameE
     frame.op_code =  res.unwrap();
     frame.serial_num = buffer[2];
     let len = buffer[3] as usize;
+    if 4 + len + 2 > buffer.len() {
+        return Err(FrameError::DataTooLong);
+    }
 
     //crc
     let calc_crc = State::<MODBUS>::calculate(&buffer[0..len+4]);
@@ -181,6 +184,10 @@ impl Operational<10> for BasicSet {
         data
     }
     fn from_data(data: &[u8]) -> Result<Self,FrameError> {
+        // the reply to a write has the same op code but holds a single byte
+        if data.len() != 10 {
+            return Err(FrameError::InvalidPayload);
+        }
         // 根据你的需求，从data中解析出相应的值
         Ok(BasicSet {
             // 初始化字段
@@ -258,6 +265,9 @@ impl Operational<1> for OperationResult {
     }
 
     fn from_data(data:&[u8]) -> Result<Self,FrameError> {
+        if data.len() != 1 {
+            return Err(FrameError::InvalidPayload);
+        }
         Ok(OperationResult {
             result: OpResult::from(data[0])
         })

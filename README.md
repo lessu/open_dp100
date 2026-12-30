@@ -62,6 +62,9 @@ detail see `cli -h`
 
     Switch to config 5 and turn on
 
+## MCP server
+`dp100-mcp` lets an AI assistant control the DP100, see [dp100-mcp/README.md](dp100-mcp/README.md)
+
 ## Library
 
 WIP
@@ -70,7 +73,7 @@ WIP
 |Platform | Status | Note |
 | -- | -- |--|
 |Windows | Edit needs | There seemds a bug inside current version of `hidapi crate` under Windows,write function not sending all data,and first byte is missing.Edit is needed. |
-|Linux| Not Tested | linux should work fine,but untested |
+|Linux| OK | needs a udev rule, see [dp100-mcp/README.md](dp100-mcp/README.md) |
 |MacOs | OK |  |
 
 ### Windows problem
